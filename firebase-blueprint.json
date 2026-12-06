@@ -1,0 +1,201 @@
+{
+  "entities": {
+    "Business": {
+      "title": "Business",
+      "description": "Local retail business listing, Google Sheet linkage, media URLs, and 3,375-permutation website design configuration.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name of the retail store"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9-]+$",
+          "description": "URL-safe lowercase slug for /biz/:slug"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Primary retail category"
+        },
+        "locality": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Neighborhood or city area"
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 180,
+          "description": "Storefront hero tagline"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1200,
+          "description": "About and craftsmanship highlights"
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24,
+          "pattern": "^[0-9+\\-\\s()]{7,24}$",
+          "description": "WhatsApp number for direct product inquiries"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24,
+          "description": "Store phone number"
+        },
+        "address": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300,
+          "description": "Street address"
+        },
+        "openingHours": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Store opening hours"
+        },
+        "googleMapsUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "Google Maps directions link"
+        },
+        "googleSheetId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Dedicated Google Sheet ID for store inventory"
+        },
+        "sheetTabName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "description": "Optional Google Sheet tab name"
+        },
+        "layoutId": {
+          "type": "integer",
+          "description": "Selected page layout index (1 to 15)"
+        },
+        "fontId": {
+          "type": "integer",
+          "description": "Selected font pairing index (1 to 15)"
+        },
+        "themeId": {
+          "type": "integer",
+          "description": "Selected color theme index (1 to 15)"
+        },
+        "heroImageUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000,
+          "description": "Hero banner image URL"
+        },
+        "logoUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000,
+          "description": "Store logo image URL"
+        },
+        "offerBannerUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000,
+          "description": "Promotional offer banner image URL"
+        },
+        "offerHeadline": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 180,
+          "description": "Active offer headline"
+        },
+        "hasActiveOffer": {
+          "type": "boolean",
+          "description": "Whether the store currently highlights an active offer"
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Whether the store is visible in the public directory"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of the admin who created the business"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp"
+        }
+      },
+      "required": [
+        "name",
+        "slug",
+        "category",
+        "locality",
+        "whatsappNumber",
+        "layoutId",
+        "fontId",
+        "themeId",
+        "hasActiveOffer",
+        "isPublished",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized directory administrator record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Verified Google account email"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Assigned role"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/businesses/{businessId}": {
+      "schema": { "$ref": "#/entities/Business" },
+      "description": "Publicly readable published store listings; writable only by verified admins."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin identities for RBAC checks."
+    }
+  }
+}

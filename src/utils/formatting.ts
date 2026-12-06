@@ -1,8 +1,27 @@
+function isBundledAssetPath(trimmed: string): boolean {
+  if (trimmed.includes('..')) return false;
+  const base = (import.meta.env?.BASE_URL || '/').replace(/\/+$/, '');
+  if (
+    trimmed.startsWith('/src/assets/') ||
+    trimmed.startsWith('/assets/') ||
+    trimmed.startsWith('./assets/')
+  ) {
+    return true;
+  }
+  if (base && trimmed.startsWith(`${base}/assets/`)) {
+    return true;
+  }
+  if (base && trimmed.startsWith(`${base}/src/assets/`)) {
+    return true;
+  }
+  return false;
+}
+
 export function sanitizeExternalUrl(rawUrl: string): string {
   const trimmed = (rawUrl || '').trim();
   if (!trimmed) return '';
 
-  if (trimmed.startsWith('/src/assets/') || trimmed.startsWith('/assets/')) {
+  if (isBundledAssetPath(trimmed)) {
     return trimmed;
   }
 
@@ -20,12 +39,11 @@ export function sanitizeExternalUrl(rawUrl: string): string {
 export function sanitizeImageSrc(rawUrl: string): string {
   const trimmed = (rawUrl || '').trim();
   if (!trimmed) return '';
-  if (trimmed.startsWith('/src/assets/') || trimmed.startsWith('/assets/')) {
+  if (isBundledAssetPath(trimmed)) {
     return trimmed;
   }
   if (trimmed.startsWith('data:image/')) {
-    // Allow small data URLs only if uploaded in URL-fallback mode
-    return trimmed.length < 1500 ? trimmed : '';
+    return trimmed.length < 250_000 ? trimmed : '';
   }
   return sanitizeExternalUrl(trimmed);
 }

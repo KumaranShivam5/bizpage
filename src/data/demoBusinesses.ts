@@ -1,4 +1,10 @@
 import { BusinessRecord, ProductItem, SheetInfoRow, SheetOfferRow } from '../types/directory';
+import storeSareeAtelierImg from '../assets/images/store_saree_atelier_1796566638964.jpg';
+import storeMenswearStudioImg from '../assets/images/store_menswear_studio_1796566638997.jpg';
+import storeLeatherFootwearImg from '../assets/images/store_leather_footwear_1796566639694.jpg';
+import storeStreetwearLoftImg from '../assets/images/store_streetwear_loft_1796566638767.jpg';
+import storeHomeCeramicsImg from '../assets/images/store_home_ceramics_1796566639474.jpg';
+import productSilkSareeCraftImg from '../assets/images/product_silk_saree_craft_1796566639474.jpg';
 
 export interface DemoStoreBundle {
   business: BusinessRecord;
@@ -28,9 +34,9 @@ export const DEMO_STORE_BUNDLES: DemoStoreBundle[] = [
       layoutId: 1,
       fontId: 1,
       themeId: 2,
-      heroImageUrl: '/src/assets/images/store_saree_atelier_1796566638964.jpg',
+      heroImageUrl: storeSareeAtelierImg,
       logoUrl: '',
-      offerBannerUrl: '/src/assets/images/product_silk_saree_craft_1796566639474.jpg',
+      offerBannerUrl: productSilkSareeCraftImg,
       offerHeadline: 'Festive Trousseau Edit — Complimentary hand-finished silk tassels & 15% off bridal weaves',
       hasActiveOffer: true,
       isPublished: true,
@@ -53,7 +59,7 @@ export const DEMO_STORE_BUNDLES: DemoStoreBundle[] = [
       {
         title: 'Festive Trousseau Edit — Flat 15% Off on Orders Above ₹18,000',
         description: 'Valid in-store and via WhatsApp reservations through Sunday. Includes complimentary fall & pico.',
-        imageUrl: '/src/assets/images/product_silk_saree_craft_1796566639474.jpg',
+        imageUrl: productSilkSareeCraftImg,
       },
     ],
     products: [
@@ -64,7 +70,7 @@ export const DEMO_STORE_BUNDLES: DemoStoreBundle[] = [
         priceDisplay: '₹24,500',
         priceNumeric: 24500,
         currency: 'INR',
-        imageUrl: '/src/assets/images/product_silk_saree_craft_1796566639474.jpg',
+        imageUrl: productSilkSareeCraftImg,
         category: 'Banarasi Silk',
         inStock: true,
       },
@@ -134,7 +140,7 @@ export const DEMO_STORE_BUNDLES: DemoStoreBundle[] = [
       layoutId: 2,
       fontId: 4,
       themeId: 3,
-      heroImageUrl: '/src/assets/images/store_menswear_studio_1796566638997.jpg',
+      heroImageUrl: storeMenswearStudioImg,
       logoUrl: '',
       offerBannerUrl: '',
       offerHeadline: 'Monsoon Linen Capsule — Buy 2 Belgian Linen Shirts, Get Monogramming Free',
@@ -170,7 +176,7 @@ export const DEMO_STORE_BUNDLES: DemoStoreBundle[] = [
         priceDisplay: '₹18,500',
         priceNumeric: 18500,
         currency: 'INR',
-        imageUrl: '/src/assets/images/store_menswear_studio_1796566638997.jpg',
+        imageUrl: storeMenswearStudioImg,
         category: 'Bandhgalas',
         inStock: true,
       },
@@ -229,7 +235,7 @@ export const DEMO_STORE_BUNDLES: DemoStoreBundle[] = [
       layoutId: 4,
       fontId: 3,
       themeId: 9,
-      heroImageUrl: '/src/assets/images/store_leather_footwear_1796566639694.jpg',
+      heroImageUrl: storeLeatherFootwearImg,
       logoUrl: '',
       offerBannerUrl: '',
       offerHeadline: 'Complimentary Cedar Shoe Tree on Hand-Welted Loafers',
@@ -260,7 +266,7 @@ export const DEMO_STORE_BUNDLES: DemoStoreBundle[] = [
         priceDisplay: '₹6,990',
         priceNumeric: 6990,
         currency: 'INR',
-        imageUrl: '/src/assets/images/store_leather_footwear_1796566639694.jpg',
+        imageUrl: storeLeatherFootwearImg,
         category: 'Loafers',
         inStock: true,
       },
@@ -319,7 +325,7 @@ export const DEMO_STORE_BUNDLES: DemoStoreBundle[] = [
       layoutId: 8,
       fontId: 8,
       themeId: 5,
-      heroImageUrl: '/src/assets/images/store_streetwear_loft_1796566638767.jpg',
+      heroImageUrl: storeStreetwearLoftImg,
       logoUrl: '',
       offerBannerUrl: '',
       offerHeadline: '',
@@ -344,7 +350,7 @@ export const DEMO_STORE_BUNDLES: DemoStoreBundle[] = [
         priceDisplay: '₹3,999',
         priceNumeric: 3999,
         currency: 'INR',
-        imageUrl: '/src/assets/images/store_streetwear_loft_1796566638767.jpg',
+        imageUrl: storeStreetwearLoftImg,
         category: 'Hoodies',
         inStock: true,
       },
@@ -403,7 +409,7 @@ export const DEMO_STORE_BUNDLES: DemoStoreBundle[] = [
       layoutId: 5,
       fontId: 10,
       themeId: 4,
-      heroImageUrl: '/src/assets/images/store_home_ceramics_1796566639474.jpg',
+      heroImageUrl: storeHomeCeramicsImg,
       logoUrl: '',
       offerBannerUrl: '',
       offerHeadline: 'Dining Set Bundle — Save 10% on 6-Piece Stoneware Dinnerware Sets',
@@ -434,7 +440,7 @@ export const DEMO_STORE_BUNDLES: DemoStoreBundle[] = [
         priceDisplay: '₹2,850',
         priceNumeric: 2850,
         currency: 'INR',
-        imageUrl: '/src/assets/images/store_home_ceramics_1796566639474.jpg',
+        imageUrl: storeHomeCeramicsImg,
         category: 'Stoneware',
         inStock: true,
       },

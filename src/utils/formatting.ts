@@ -1,28 +1,43 @@
-function isBundledAssetPath(trimmed: string): boolean {
-  if (trimmed.includes('..')) return false;
-  const base = (import.meta.env?.BASE_URL || '/').replace(/\/+$/, '');
+function resolveBundledAssetPath(trimmed: string): string | null {
+  if (trimmed.includes('..')) return null;
+
+  const rawBase = import.meta.env.BASE_URL || '/';
+  const baseWithSlash = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+  const baseTrimmed = baseWithSlash.replace(/\/+$/, '');
+
+  if (trimmed.startsWith('/src/assets/') || trimmed.startsWith('src/assets/')) {
+    return `${baseWithSlash}${trimmed.replace(/^\/+/, '')}`;
+  }
+
+  if (trimmed.startsWith('./assets/') || trimmed.startsWith('assets/')) {
+    const rel = trimmed.replace(/^\.\//, '');
+    return baseWithSlash === './' ? `./${rel}` : `${baseWithSlash}${rel}`;
+  }
+
+  if (trimmed.startsWith('/assets/')) {
+    return baseTrimmed && baseTrimmed !== '.'
+      ? `${baseTrimmed}${trimmed}`
+      : trimmed;
+  }
+
   if (
-    trimmed.startsWith('/src/assets/') ||
-    trimmed.startsWith('/assets/') ||
-    trimmed.startsWith('./assets/')
+    baseTrimmed &&
+    (trimmed.startsWith(`${baseTrimmed}/assets/`) ||
+      trimmed.startsWith(`${baseTrimmed}/src/assets/`))
   ) {
-    return true;
+    return trimmed;
   }
-  if (base && trimmed.startsWith(`${base}/assets/`)) {
-    return true;
-  }
-  if (base && trimmed.startsWith(`${base}/src/assets/`)) {
-    return true;
-  }
-  return false;
+
+  return null;
 }
 
 export function sanitizeExternalUrl(rawUrl: string): string {
   const trimmed = (rawUrl || '').trim();
   if (!trimmed) return '';
 
-  if (isBundledAssetPath(trimmed)) {
-    return trimmed;
+  const bundled = resolveBundledAssetPath(trimmed);
+  if (bundled) {
+    return bundled;
   }
 
   try {
@@ -39,9 +54,12 @@ export function sanitizeExternalUrl(rawUrl: string): string {
 export function sanitizeImageSrc(rawUrl: string): string {
   const trimmed = (rawUrl || '').trim();
   if (!trimmed) return '';
-  if (isBundledAssetPath(trimmed)) {
-    return trimmed;
+
+  const bundled = resolveBundledAssetPath(trimmed);
+  if (bundled) {
+    return bundled;
   }
+
   if (trimmed.startsWith('data:image/')) {
     return trimmed.length < 250_000 ? trimmed : '';
   }

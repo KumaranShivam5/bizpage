@@ -114,16 +114,16 @@ export function DirectoryHomePage({ onNavigate }: DirectoryHomePageProps) {
           <div className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#9A3412]">
-                Independent Neighborhood Retail Guide
+                Local Business Directory
               </p>
               <h1
                 className="mt-3 text-4xl font-semibold leading-[1.1] text-[#18181B] sm:text-5xl"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
-                Discover local boutiques, tailors, and craft houses across your city.
+                Discover businesses, shops, and services across your city.
               </h1>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#52525B]">
-                Each storefront features live inventory maintained directly by the shop owner, seasonal neighborhood offers, and instant WhatsApp inquiry.
+                Each business website features live catalogs maintained directly by the owner, active local offers, and instant WhatsApp inquiry.
               </p>
             </div>
 
@@ -135,7 +135,7 @@ export function DirectoryHomePage({ onNavigate }: DirectoryHomePageProps) {
                   type="search"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder="Search stores, sarees, footwear, areas..."
+                  placeholder="Search businesses, categories, products, areas..."
                   aria-label="Search local businesses"
                   className="h-11 w-full border border-[#E5E0D8] bg-[#FAF8F5] pl-9 pr-3 text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#9A3412] focus:outline-none"
                 />

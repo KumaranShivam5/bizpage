@@ -5,8 +5,9 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  const base = (process.env.VITE_BASE_PATH || '/').replace(/\/+/g, '/');
   return {
-    base: process.env.VITE_BASE_PATH || '/',
+    base,
     plugins: [
       react(),
       tailwindcss(),
@@ -28,6 +29,9 @@ export default defineConfig(() => {
           const notFoundHtml = path.join(distDir, '404.html');
           if (fs.existsSync(indexHtml)) {
             fs.copyFileSync(indexHtml, notFoundHtml);
+          }
+          if (fs.existsSync(distDir)) {
+            fs.writeFileSync(path.join(distDir, '.nojekyll'), '');
           }
         },
       },

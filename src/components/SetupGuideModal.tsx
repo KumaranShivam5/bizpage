@@ -28,7 +28,7 @@ service firebase.storage {
       allow write: if request.auth != null &&
         request.auth.token.email_verified == true &&
         (
-          request.auth.token.email == '${BOOTSTRAPPED_ADMIN_EMAIL}' ||
+          request.auth.token.email.lower() in ['kumaranshivam57@gmail.com', 'enggific@gmail.com'] ||
           firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid))
         ) &&
         request.resource.size < 5 * 1024 * 1024 &&

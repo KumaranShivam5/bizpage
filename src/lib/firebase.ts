@@ -28,7 +28,11 @@ import {
 import firebaseConfig from '../../firebase-applet-config.json';
 import { BusinessRecord } from '../types/directory';
 
-export const BOOTSTRAPPED_ADMIN_EMAIL = 'kumaranshivam57@gmail.com';
+export const BOOTSTRAPPED_ADMIN_EMAILS = [
+  'kumaranshivam57@gmail.com',
+  'enggific@gmail.com',
+];
+export const BOOTSTRAPPED_ADMIN_EMAIL = BOOTSTRAPPED_ADMIN_EMAILS.join(', ');
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
@@ -114,7 +118,7 @@ export async function signOutAdmin() {
 
 export async function checkIsUserAdmin(uid: string, email: string | null | undefined, emailVerified: boolean): Promise<boolean> {
   if (!uid || !emailVerified) return false;
-  if (email && email.toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL.toLowerCase()) {
+  if (email && BOOTSTRAPPED_ADMIN_EMAILS.includes(email.toLowerCase())) {
     return true;
   }
   try {
